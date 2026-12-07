@@ -196,7 +196,7 @@ importers:
         version: 2.2.1(@nuxt/schema@4.7.0)(@types/node@26.6.11)(confbox@0.3.2)(dotenv@17.4.2)(giget@3.3.1)(jiti@2.7.0)(magic-string@1.4.5)(mlly@1.8.2)(oxc-parser@0.160.0)(rolldown@1.2.19)(unplugin@3.7.0(esbuild@0.28.2)(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1)))(unstorage@1.17.6(db0@0.3.4))
       '@nuxt/ui':
         specifier: ^4.13.1
-        version: 4.13.1(d840af1563b6ea42167651c644b3cb20)
+        version: 4.13.1(9fcf40e24f9ea1dd8bc615bec45b82ca)
       '@nuxtjs/google-fonts':
         specifier: 3.2.0
         version: 3.2.0(magicast@0.5.5)
@@ -243,8 +243,8 @@ importers:
         specifier: ^3.5.46
         version: 3.5.46(typescript@5.9.3)
       vue-router:
-        specifier: ^4.6.5
-        version: 4.6.5(vue@3.5.46(typescript@5.9.3))
+        specifier: ^5.0.0
+        version: 5.5.2(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3)))(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))
     devDependencies:
       '@intlify/eslint-plugin-vue-i18n':
         specifier: ^4.5.1
@@ -6307,11 +6307,6 @@ packages:
     peerDependencies:
       vue: ^3.0.0
 
-  vue-router@4.6.5:
-    resolution: {integrity: sha512-HBoGqixpB2ej1kI17NotdOatUdKIsi3yfOQ5vhwAhcoHk90+JtwtIy7MEeOqdPi1+npmQVMEu5F+Hvw+3TU48w==}
-    peerDependencies:
-      vue: ^3.5.0
-
   vue-router@5.5.2:
     resolution: {integrity: sha512-FcvjXP4ACr/KGk+/YM8FhbS6PcdLvJNqFaiNZdV0fGZlV4GG09pKViHFs0tMDvD26aXtAh7QSM/zW9lDWgzUiA==}
     peerDependencies:
@@ -7971,7 +7966,7 @@ snapshots:
       - vite
       - webpack
 
-  '@nuxt/ui@4.13.1(d840af1563b6ea42167651c644b3cb20)':
+  '@nuxt/ui@4.13.1(9fcf40e24f9ea1dd8bc615bec45b82ca)':
     dependencies:
       '@floating-ui/dom': 1.8.0
       '@iconify/vue': 5.0.5(vue@3.5.46(typescript@5.9.3))
@@ -8041,7 +8036,7 @@ snapshots:
       vue-component-type-helpers: 3.3.14
     optionalDependencies:
       valibot: 1.5.0(typescript@5.9.3)
-      vue-router: 4.6.5(vue@3.5.46(typescript@5.9.3))
+      vue-router: 5.5.2(@vue/compiler-sfc@3.5.46)(esbuild@0.28.2)(pinia@4.1.0(@vue/devtools-api@8.2.1)(typescript@5.9.3)(vue@3.5.46(typescript@5.9.3)))(rolldown@1.2.19)(rollup@4.68.8)(vite@8.4.0(@types/node@26.6.11)(esbuild@0.28.2)(jiti@2.7.0)(terser@5.51.4)(yaml@2.9.1))(vue@3.5.46(typescript@5.9.3))
       zod: 4.6.7
     transitivePeerDependencies:
       - '@azure/app-configuration'
@@ -12894,11 +12889,6 @@ snapshots:
       '@intlify/core-base': 11.4.24
       '@intlify/devtools-types': 11.4.24
       '@intlify/shared': 11.4.24
-      '@vue/devtools-api': 6.6.4
-      vue: 3.5.46(typescript@5.9.3)
-
-  vue-router@4.6.5(vue@3.5.46(typescript@5.9.3)):
-    dependencies:
       '@vue/devtools-api': 6.6.4
       vue: 3.5.46(typescript@5.9.3)
 
