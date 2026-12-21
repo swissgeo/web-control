@@ -36,7 +36,7 @@ describe("Units Page", () => {
   it("displays data table", async () => {
     const component = await mountSuspended(Units);
     expect(component.find("table").exists()).toBe(true);
-    expect(component.findAll("td")[0]!.text()).toContain("mock-unit-id");
+    expect(component.findAll("td")[0]!.text()).toContain("unt_mock");
     expect(component.findAll("td")[1]!.text()).toContain("Mock Unit");
   });
 
@@ -54,7 +54,7 @@ describe("Units Page", () => {
 
     const row = component
       .findAll("tbody tr")
-      .find((r) => r.text().includes("mock-unit-id"));
+      .find((r) => r.text().includes("unt_mock"));
     expect(row?.exists()).toBeTruthy();
 
     const actionCell = row!.findAll("td").at(-1)!;

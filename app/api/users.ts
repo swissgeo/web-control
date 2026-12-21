@@ -1,5 +1,5 @@
 import type { Unit } from "~/api/units";
-import { getOrganizationId } from "~/api/common";
+import { getOrganizationSgid } from "~/api/common";
 
 export interface User {
   id: string;
@@ -19,14 +19,14 @@ export interface Role {
 export interface UpdateUser {
   id: string;
   role_ids: string[];
-  unit_id: string | null;
+  unit_sgid: string | null;
 }
 
 export interface AccessRequest {
   id: string;
   state: "PENDING" | "APPROVED" | "REJECTED" | "CANCELLED";
   created: string;
-  organization_id: string;
+  organization_sgid: string;
   organization_acronym: string;
   organization_name: string;
   user: User;
@@ -41,22 +41,22 @@ export function useUsersApi() {
   }
 
   async function getUsers(): Promise<User[]> {
-    const organizationId = getOrganizationId();
+    const organizationSgid = getOrganizationSgid();
     const { items } = await $controlAPI<{ items: User[] }>(
-      `organizations/${organizationId}/users`,
+      `organizations/${organizationSgid}/users`,
     );
     return items;
   }
 
   async function updateUser(user: UpdateUser): Promise<User> {
-    const organizationId = getOrganizationId();
+    const organizationSgid = getOrganizationSgid();
     const updatedUser = await $controlAPI<User>(
-      `organizations/${organizationId}/users/${user.id}`,
+      `organizations/${organizationSgid}/users/${user.id}`,
       {
         method: "PUT",
         body: JSON.stringify({
           roles: user.role_ids,
-          unit_id: user.unit_id,
+          unit_sgid: user.unit_sgid,
         }),
       },
     );
@@ -64,8 +64,8 @@ export function useUsersApi() {
   }
 
   async function removeUser(userId: string): Promise<void> {
-    const organizationId = getOrganizationId();
-    await $controlAPI(`organizations/${organizationId}/users/${userId}`, {
+    const organizationSgid = getOrganizationSgid();
+    await $controlAPI(`organizations/${organizationSgid}/users/${userId}`, {
       method: "DELETE",
     });
   }
@@ -78,12 +78,12 @@ export function useUsersApi() {
   }
 
   async function createAccessRequest(
-    organizationId: string,
+    organizationSgid: string,
   ): Promise<AccessRequest> {
     const accessRequest = await $controlAPI<AccessRequest>("accessrequests", {
       method: "POST",
       body: JSON.stringify({
-        organization_id: organizationId,
+        organization_sgid: organizationSgid,
       }),
     });
     return accessRequest;
@@ -100,7 +100,7 @@ export function useUsersApi() {
 
   async function getAccessRequests(): Promise<AccessRequest[]> {
     const { items } = await $controlAPI<{ items: AccessRequest[] }>(
-      `organizations/${getOrganizationId()}/accessrequests`,
+      `organizations/${getOrganizationSgid()}/accessrequests`,
     );
     return items;
   }
@@ -109,16 +109,16 @@ export function useUsersApi() {
     accessRequestId: string,
     state: "APPROVED" | "DECLINED",
     roles: string[] | null,
-    unit_id: string | null,
+    unit_sgid: string | null,
   ): Promise<AccessRequest> {
     const accessRequest = await $controlAPI<AccessRequest>(
-      `organizations/${getOrganizationId()}/accessrequests/${accessRequestId}`,
+      `organizations/${getOrganizationSgid()}/accessrequests/${accessRequestId}`,
       {
         method: "PUT",
         body: JSON.stringify({
           state,
           roles,
-          unit_id,
+          unit_sgid,
         }),
       },
     );

@@ -1,7 +1,7 @@
-import { getOrganizationId, type Translations } from "~/api/common";
+import { getOrganizationSgid, type Translations } from "~/api/common";
 
 export interface Organization {
-  id: string;
+  sgid: string;
   name: string;
   name_translations: Translations;
   acronym: string;
@@ -19,9 +19,9 @@ export function useOrganizationApi() {
   }
 
   async function getOrganization(): Promise<Organization> {
-    const organizationId = getOrganizationId();
+    const organizationSgid = getOrganizationSgid();
     const org = await $controlAPI<Organization>(
-      `organizations/${organizationId}`,
+      `organizations/${organizationSgid}`,
     );
     return org;
   }
