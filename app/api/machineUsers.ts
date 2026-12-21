@@ -1,4 +1,4 @@
-import { getOrganizationId } from "~/api/common";
+import { getOrganizationSgid } from "~/api/common";
 
 export interface MachineUser {
   client_id: string;
@@ -15,9 +15,9 @@ export function useMachineUsersApi() {
   const { $controlAPI } = useNuxtApp();
 
   async function getMachineUsers(): Promise<MachineUser[]> {
-    const organizationId = getOrganizationId();
+    const organizationSgid = getOrganizationSgid();
     const { items } = await $controlAPI<{ items: MachineUser[] }>(
-      `organizations/${organizationId}/machineusers`,
+      `organizations/${organizationSgid}/machineusers`,
     );
     return items;
   }
@@ -25,17 +25,17 @@ export function useMachineUsersApi() {
   async function createMachineUser(
     request: CreateMachineUserRequest,
   ): Promise<MachineUser> {
-    const organizationId = getOrganizationId();
-    return await $controlAPI(`organizations/${organizationId}/machineusers`, {
+    const organizationSgid = getOrganizationSgid();
+    return await $controlAPI(`organizations/${organizationSgid}/machineusers`, {
       method: "POST",
       body: request,
     });
   }
 
   async function deleteMachineUser(clientId: string): Promise<void> {
-    const organizationId = getOrganizationId();
+    const organizationSgid = getOrganizationSgid();
     await $controlAPI(
-      `organizations/${organizationId}/machineusers/${clientId}`,
+      `organizations/${organizationSgid}/machineusers/${clientId}`,
       {
         method: "DELETE",
       },

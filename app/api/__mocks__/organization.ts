@@ -1,7 +1,7 @@
 import { vi } from "vitest";
 
 export const getOrganization = vi.fn().mockResolvedValue({
-  id: "mock-org-id",
+  sgid: "org_mock",
   name: "Mock Organization",
   name_translations: {
     en: "Mock Organization",

@@ -10,11 +10,11 @@ export interface AuthStoreGetters {
 
 export function authGetters(): _GettersTree<AuthStoreState> {
   return {
-    organizationId(this: thisAuthStore) {
-      return this.profile.organizationId || "";
+    organizationSgid(this: thisAuthStore) {
+      return this.profile.organizationSgid || "";
     },
-    unitId(this: thisAuthStore) {
-      return this.profile.unitId || "";
+    unitSgid(this: thisAuthStore) {
+      return this.profile.unitSgid || "";
     },
     isOrganizationAdmin(this: thisAuthStore) {
       return this.profile.roles?.includes("org_admin") ?? false;

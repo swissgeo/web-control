@@ -32,21 +32,21 @@ onMounted(async () => {
 
 export type AccessRequestSchema = v.InferOutput<typeof schema>;
 const schema = v.object({
-  organization_id: v.pipe(
+  organization_sgid: v.pipe(
     v.string(() => $t("validation.required")),
     v.nonEmpty(() => $t("validation.required")),
   ),
 });
 
 const formState = reactive({
-  organization_id: undefined as string | undefined,
+  organization_sgid: undefined as string | undefined,
 });
 
 async function handleSubmit(event: FormSubmitEvent<AccessRequestSchema>) {
   console.log("submit", event.data);
   try {
     pendingAccessRequest.value = await useUsersApi().createAccessRequest(
-      event.data.organization_id,
+      event.data.organization_sgid,
     );
     toastSuccess($t("accessRequest.requestSubmitted"));
   } catch (err: unknown) {
@@ -91,16 +91,16 @@ async function handleCancelRequest(requestId: string) {
             <div class="flex shrink-0 flex-col flex-wrap gap-4 p-6">
               <UFormField
                 :label="$t('organization.title')"
-                name="organization_id"
+                name="organization_sgid"
               >
                 <USelectMenu
-                  v-model="formState.organization_id"
+                  v-model="formState.organization_sgid"
                   :search-input="false"
                   class="w-full max-w-200"
                   :items="[
                     ...organizations.map((org) => ({
                       label: org.name,
-                      value: org.id,
+                      value: org.sgid,
                     })),
                   ]"
                   value-key="value"

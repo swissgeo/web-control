@@ -32,14 +32,14 @@ export default defineNuxtRouteMiddleware(
 
     // If user has no organization, redirect to access request page.
     if (
-      authStore.organizationId == "" &&
+      authStore.organizationSgid == "" &&
       !ACCESS_REQUEST_ROUTES.includes(to.name as string)
     ) {
       return navigateTo("/accessRequest");
     }
     // If user has an organization and is going to access request page, redirect to the home page
     if (
-      authStore.organizationId != "" &&
+      authStore.organizationSgid != "" &&
       ACCESS_REQUEST_ROUTES.includes(to.name as string)
     ) {
       return navigateTo("/");

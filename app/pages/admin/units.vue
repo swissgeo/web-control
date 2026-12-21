@@ -18,7 +18,7 @@ const selectedUnit = ref<Unit>();
 
 const tableColumns = computed<TableColumn<Unit>[]>(() => [
   {
-    accessorKey: "id",
+    accessorKey: "sgid",
     header: $t("common.id"),
   },
   {

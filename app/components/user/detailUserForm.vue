@@ -27,7 +27,7 @@ const formState = reactive({
 });
 
 function syncFormFromUser(user: User) {
-  formState.unit = user.unit?.id ?? null;
+  formState.unit = user.unit?.sgid ?? null;
   formState.roles = user.roles?.map((role) => role.id) ?? [];
 }
 
@@ -60,7 +60,7 @@ function handleSubmit(event: FormSubmitEvent<UserSchema>) {
               { label: $t('common.none'), value: null },
               ...props.availableUnits.map((unit) => ({
                 label: unit.name,
-                value: unit.id,
+                value: unit.sgid,
               })),
             ]"
             value-key="value"

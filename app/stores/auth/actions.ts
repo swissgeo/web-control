@@ -14,8 +14,8 @@ export interface AuthStoreActions {
   setUser(this: thisAuthStore, user: User | null): void;
   setProfileForSuperUser(
     this: thisAuthStore,
-    organizationId: string | undefined,
-    unitId: string | undefined,
+    organizationSgid: string | undefined,
+    unitSgid: string | undefined,
     roles: string[],
   ): void;
   $reset(this: thisAuthStore): void;
@@ -90,14 +90,14 @@ export function authActions(): AuthStoreActions {
 
     setProfileForSuperUser(
       this: thisAuthStore,
-      organizationId: string | undefined,
-      unitId: string | undefined,
+      organizationSgid: string | undefined,
+      unitSgid: string | undefined,
       roles: string[],
     ) {
       this.profile = {
         ...this.profile,
-        organizationId,
-        unitId,
+        organizationSgid,
+        unitSgid,
         roles,
       };
     },

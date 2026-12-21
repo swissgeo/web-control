@@ -97,7 +97,7 @@ async function saveUser(data: UserSchema) {
   try {
     await useUsersApi().updateUser({
       id: selectedUser.value!.id,
-      unit_id: data.unit ? data.unit : null,
+      unit_sgid: data.unit ? data.unit : null,
       role_ids: data.roles,
     });
     toastSuccess($t("user.updateSuccess"));
