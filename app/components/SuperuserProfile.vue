@@ -32,13 +32,13 @@ const formState = reactive({
   unit: null as string | null,
   roles: [] as string[],
 });
-const pendingUnitId = ref<string | null>(null);
+const pendingUnitSgid = ref<string | null>(null);
 
 const organizationItems = computed(() => [
   { label: $t("common.none"), value: null as null | string },
   ...availableOrganizations.value.map((org) => ({
     label: org.name,
-    value: org.id,
+    value: org.sgid,
   })),
 ]);
 
@@ -46,7 +46,7 @@ const unitItems = computed(() => [
   { label: $t("common.none"), value: null as null | string },
   ...availableUnits.value.map((unit) => ({
     label: unit.name,
-    value: unit.id,
+    value: unit.sgid,
   })),
 ]);
 
@@ -67,8 +67,8 @@ onMounted(async () => {
     availableRoles.value = await useUsersApi().getRoles();
 
     formState.roles = [...(profile.value.roles ?? [])];
-    formState.organization = profile.value.organizationId ?? null;
-    pendingUnitId.value = profile.value.unitId ?? null;
+    formState.organization = profile.value.organizationSgid ?? null;
+    pendingUnitSgid.value = profile.value.unitSgid ?? null;
   } catch (err: unknown) {
     console.error("Failed to load organizations or roles", err);
     toastError($t("common.loadError"));
@@ -77,22 +77,22 @@ onMounted(async () => {
 
 watch(
   () => formState.organization,
-  async (organizationId) => {
+  async (organizationSgid) => {
     availableUnits.value = [];
     formState.unit = null;
 
-    if (!organizationId) return;
+    if (!organizationSgid) return;
 
     try {
       availableUnits.value =
-        await useUnitsApi().getUnitsByOrganization(organizationId);
+        await useUnitsApi().getUnitsByOrganization(organizationSgid);
 
-      if (pendingUnitId.value) {
+      if (pendingUnitSgid.value) {
         const hasPendingUnit = availableUnits.value.some(
-          (unit) => unit.id === pendingUnitId.value,
+          (unit) => unit.sgid === pendingUnitSgid.value,
         );
-        formState.unit = hasPendingUnit ? pendingUnitId.value : null;
-        pendingUnitId.value = null;
+        formState.unit = hasPendingUnit ? pendingUnitSgid.value : null;
+        pendingUnitSgid.value = null;
       }
     } catch (err: unknown) {
       console.error("Failed to load units for organization", err);

@@ -6,10 +6,10 @@ export interface Translations {
   rm?: string;
 }
 
-export function getOrganizationId(): string {
+export function getOrganizationSgid(): string {
   const authStore = useAuthStore();
-  const profileOrganizationId = authStore.profile.organizationId;
-  if (profileOrganizationId) return profileOrganizationId;
+  const profileOrganizationSgid = authStore.profile.organizationSgid;
+  if (profileOrganizationSgid) return profileOrganizationSgid;
 
-  throw new Error("No organization ID available in auth store.");
+  throw new Error("No organization SGID available in auth store.");
 }

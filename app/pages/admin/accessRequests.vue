@@ -214,7 +214,7 @@ async function declineAccessRequest(request: AccessRequest) {
                     { label: $t('common.none'), value: null },
                     ...allUnits.map((unit) => ({
                       label: unit.name,
-                      value: unit.id,
+                      value: unit.sgid,
                     })),
                   ]"
                   value-key="value"

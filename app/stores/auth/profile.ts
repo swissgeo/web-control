@@ -5,8 +5,8 @@ export interface Profile {
   firstName: string;
   lastName: string;
   email: string;
-  organizationId?: string;
-  unitId?: string;
+  organizationSgid?: string;
+  unitSgid?: string;
   roles?: string[];
   isSuperUser: boolean;
 }
@@ -16,8 +16,8 @@ export const EMPTY_PROFILE: Profile = {
   firstName: "",
   lastName: "",
   email: "",
-  organizationId: undefined,
-  unitId: undefined,
+  organizationSgid: undefined,
+  unitSgid: undefined,
   roles: [],
   isSuperUser: false,
 };
@@ -32,8 +32,8 @@ export function profileFromUserProfile(
     firstName: stringClaim(profile, "given_name"),
     lastName: stringClaim(profile, "family_name"),
     email: stringClaim(profile, "email"),
-    organizationId: idFromGroups(groups, "O_"),
-    unitId: idFromGroups(groups, "U_"),
+    organizationSgid: sgidFromGroups(groups, "org_"),
+    unitSgid: sgidFromGroups(groups, "unt_"),
     roles: cognitoRolesFromProfile(profile) ?? [],
     isSuperUser: superuserGroup ? groups.includes(superuserGroup) : false,
   };
@@ -69,7 +69,7 @@ function cognitoRolesFromProfile(
   return undefined;
 }
 
-function idFromGroups(groups: string[], prefix: string): string | undefined {
-  const group = groups.find((currentGroup) => currentGroup.startsWith(prefix));
-  return group ? group.substring(prefix.length) : undefined;
+// Group names are the sgids themselves (e.g. "org_…", "unt_…").
+function sgidFromGroups(groups: string[], prefix: string): string | undefined {
+  return groups.find((group) => group.startsWith(prefix));
 }

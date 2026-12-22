@@ -2,7 +2,7 @@ import { vi } from "vitest";
 
 export const getUnits = vi.fn().mockResolvedValue([
   {
-    id: "mock-unit-id",
+    sgid: "unt_mock",
     name: "Mock Unit",
     name_translations: {
       en: "Mock Unit",
@@ -11,12 +11,12 @@ export const getUnits = vi.fn().mockResolvedValue([
       it: "Unità Mock",
       rm: "Unit Mock",
     },
-    organization_id: "mock.org",
+    organization_sgid: "org_mock",
   },
 ]);
 export const getUnitsByOrganization = vi.fn().mockResolvedValue([
   {
-    id: "mock-unit-id",
+    sgid: "unt_mock",
     name: "Mock Unit",
     name_translations: {
       en: "Mock Unit",
@@ -25,11 +25,11 @@ export const getUnitsByOrganization = vi.fn().mockResolvedValue([
       it: "Unità Mock",
       rm: "Unit Mock",
     },
-    organization_id: "mock.org",
+    organization_sgid: "org_mock",
   },
 ]);
 export const createUnit = vi.fn().mockResolvedValue({
-  id: "mock-unit-id",
+  sgid: "unt_mock",
   name: "Mock Unit",
   name_translations: {
     en: "Mock Unit",
@@ -38,10 +38,10 @@ export const createUnit = vi.fn().mockResolvedValue({
     it: "Unità Mock",
     rm: "Unit Mock",
   },
-  organization_id: "mock.org",
+  organization_sgid: "org_mock",
 });
 export const updateUnit = vi.fn().mockResolvedValue({
-  id: "mock-unit-id",
+  sgid: "unt_mock",
   name: "Mock Unit",
   name_translations: {
     en: "Mock Unit",
@@ -50,7 +50,7 @@ export const updateUnit = vi.fn().mockResolvedValue({
     it: "Unità Mock",
     rm: "Unit Mock",
   },
-  organization_id: "mock.org",
+  organization_sgid: "org_mock",
 });
 export const deleteUnits = vi.fn();
 
